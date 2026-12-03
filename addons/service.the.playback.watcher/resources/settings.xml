@@ -1,55 +1,82 @@
-<?xml version="1.0" encoding="utf-8"?>
-<settings>
-
-    <category label="General">
-        <setting
-            id="enabled"
-            type="bool"
-            label="Enable Playback Watcher"
-            default="true" />
-    </category>
-
-    <category label="Binge Protection">
-
-        <!-- Internal counter (hidden) -->
-        <setting
-            id="episode_count"
-            type="number"
-            default="0"
-            visible="false" />
-
-        <setting
-            id="trigger_every"
-            type="number"
-            label="Show prompt every X episodes"
-            default="3"
-            minimum="1" />
-
-        <setting
-            id="notify_seconds"
-            type="number"
-            label="Show prompt this many seconds before the episode ends"
-            default="30"
-            minimum="10"
-            maximum="120"
-            step="5" />
-
-        <setting
-            id="countdown_seconds"
-            type="number"
-            label="Countdown time before stopping playback"
-            default="30"
-            minimum="5"
-            maximum="120"
-            step="5" />
-
-        <!-- Internal snooze flag (hidden) -->
-        <setting
-            id="snooze_until"
-            type="text"
-            default=""
-            visible="false" />
-
-    </category>
-
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings version="1">
+    <section id="service.the.playback.watcher">
+        <category id="general" label="30000">
+            <group id="1" label="30001">
+                <setting id="enabled" type="boolean" label="30010" help="30011">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="trigger_every" type="integer" label="30020" help="30021">
+                    <level>0</level>
+                    <default>3</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>20</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="notify_seconds" type="integer" label="30022" help="30023">
+                    <level>0</level>
+                    <default>30</default>
+                    <constraints>
+                        <minimum>10</minimum>
+                        <step>5</step>
+                        <maximum>120</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="countdown_seconds" type="integer" label="30024" help="30025">
+                    <level>0</level>
+                    <default>30</default>
+                    <constraints>
+                        <minimum>5</minimum>
+                        <step>5</step>
+                        <maximum>120</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="stop_on_timeout" type="boolean" label="30026" help="30027">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="toggle" />
+                </setting>
+                <setting id="snooze_minutes" type="integer" label="30028" help="30029">
+                    <level>0</level>
+                    <default>60</default>
+                    <constraints>
+                        <minimum>5</minimum>
+                        <step>5</step>
+                        <maximum>480</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
+    </section>
 </settings>

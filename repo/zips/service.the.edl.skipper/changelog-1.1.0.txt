@@ -1,0 +1,15 @@
+v1.1.0 (2026-12-03)
+- Rebuilt addon: same screens and features, rewritten and fixed code
+- Fixed: resuming playback after an intro/outro no longer seeks backwards or shows a stale popup
+- Fixed: next-episode lookup now orders by season and episode and uses the library ID instead of the show title
+- Fixed: one malformed line no longer discards the rest of an EDL file
+- Fixed: popup/title card no longer stay on screen after playback stops
+- Fixed: the popup countdown now says it is hiding, not skipping
+- Fixed: button focus is now clearly visible
+- New: one Off / Popup / Auto setting for intros and outros (replaces two checkboxes)
+- New: option to turn the automatic-skip title card off
+- New: clock times (1:30) are accepted in EDL files
+- New: all text is translatable (resources/language)
+
+v1.0.0
+- First release in the new repository layout (previously numbered 0.1.0)

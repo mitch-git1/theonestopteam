@@ -2,7 +2,6 @@
 <window type="dialog">
     <coordinates>
         <system>1</system>
-        <resolution>720p</resolution>
     </coordinates>
 
     <animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
@@ -10,57 +9,57 @@
 
     <controls>
         <control type="group">
-            <posy>60</posy>
-            <posy>20</posy>
+            <left>40</left>
+            <top>20</top>
             <width>600</width>
             <height>120</height>
 
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
+                <left>0</left>
+                <top>0</top>
                 <width>600</width>
                 <height>120</height>
-                <texture>white.png</texture>
-                <colordiffuse>F2101010</colordiffuse> </control>
+                <texture colordiffuse="F2101010">white.png</texture>
+            </control>
 
+            <!-- Accent bar -->
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
+                <left>0</left>
+                <top>0</top>
                 <width>10</width>
                 <height>120</height>
-                <texture>white.png</texture>
-                <colordiffuse>FF7C4DFF</colordiffuse> </control>
-
-            <control type="label">
-                <posx>30</posx>
-                <posy>10</posy>
-                <width>550</width>
-                <height>30</height>
-                <label>UP NEXT</label>
-                <font>font12</font>
-                <textcolor>FF7C4DFF</textcolor>
-                <align>left</align>
+                <texture colordiffuse="FF7C4DFF">white.png</texture>
             </control>
 
             <control type="label">
-                <posx>30</posx>
-                <posy>40</posy>
+                <left>30</left>
+                <top>10</top>
+                <width>550</width>
+                <height>30</height>
+                <font>font12</font>
+                <textcolor>FF7C4DFF</textcolor>
+                <label>$INFO[Window.Property(header)]</label>
+            </control>
+
+            <control type="label">
+                <left>30</left>
+                <top>40</top>
                 <width>550</width>
                 <height>40</height>
-                <label>$INFO[Window.Property(showtitle)]</label>
                 <font>font14</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <shadowcolor>FF000000</shadowcolor>
+                <label>$INFO[Window.Property(showtitle)]</label>
             </control>
 
             <control type="label">
-                <posx>30</posx>
-                <posy>80</posy>
+                <left>30</left>
+                <top>80</top>
                 <width>550</width>
                 <height>30</height>
-                <label>S$INFO[Window.Property(season)]E$INFO[Window.Property(episode)] - $INFO[Window.Property(episodetitle)]</label>
                 <font>font12</font>
                 <textcolor>FFCCCCCC</textcolor>
+                <label>$INFO[Window.Property(line)]</label>
             </control>
         </control>
     </controls>

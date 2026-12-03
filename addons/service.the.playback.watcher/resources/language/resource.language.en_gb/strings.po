@@ -1,0 +1,93 @@
+# Kodi Media Center language file
+# Addon Name: The Playback Watcher
+# Addon id: service.the.playback.watcher
+# Addon Provider: The One Stop Team
+msgid ""
+msgstr ""
+"Project-Id-Version: service.the.playback.watcher\n"
+"Report-Msgid-Bugs-To: https://github.com/mitch-git1/theonestopteam/issues\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Prompt"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Enable The Playback Watcher"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Turn the watcher on or off without disabling the addon."
+msgstr ""
+
+msgctxt "#30020"
+msgid "Ask after this many episodes"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Show the prompt after every Nth episode you watch in a row."
+msgstr ""
+
+msgctxt "#30022"
+msgid "Show prompt this long before the end (seconds)"
+msgstr ""
+
+msgctxt "#30023"
+msgid "How long before the end of the episode, or before the outro if an EDL file marks one, the prompt appears."
+msgstr ""
+
+msgctxt "#30024"
+msgid "Wait for an answer for (seconds)"
+msgstr ""
+
+msgctxt "#30025"
+msgid "How long the prompt waits before it acts on its own."
+msgstr ""
+
+msgctxt "#30026"
+msgid "Stop playback if nobody answers"
+msgstr ""
+
+msgctxt "#30027"
+msgid "When off, playback simply carries on if nobody answers."
+msgstr ""
+
+msgctxt "#30028"
+msgid "Snooze length (minutes)"
+msgstr ""
+
+msgctxt "#30029"
+msgid "How long the Snooze button silences the prompt."
+msgstr ""
+
+msgctxt "#30100"
+msgid "Are you still watching?"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Stop playback"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Snooze for %d min"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Stopping in %d seconds"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Carrying on in %d seconds"
+msgstr ""

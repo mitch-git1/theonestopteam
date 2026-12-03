@@ -1,3 +1,0 @@
-v1.0.0
-- First release in the new repository layout (the services were previously numbered 0.1.0)
-- Packaging only: version, metadata, line endings, image file types and screenshot folder; the addon code is unchanged

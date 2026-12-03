@@ -1,201 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <window>
-
     <defaultcontrol always="true">50</defaultcontrol>
 
     <controls>
-
-        <!-- =====================================================
-             BACKGROUND
-             ===================================================== -->
-
+        <!-- Background -->
         <control type="image">
-
             <left>0</left>
             <top>0</top>
             <width>1920</width>
             <height>1080</height>
-
-            <texture>special://skin/backgrounds/default.jpg</texture>
-
+            <texture colordiffuse="FF101418">white.png</texture>
         </control>
-
-
-        <!-- =====================================================
-             TITLE
-             ===================================================== -->
 
         <control type="label">
-
             <left>100</left>
-            <top>70</top>
+            <top>50</top>
             <width>1720</width>
             <height>80</height>
-
-            <label>Select Profile Avatar</label>
-
+            <label>$INFO[Window.Property(title)]</label>
             <font>font30_title</font>
-
             <align>center</align>
             <aligny>center</aligny>
-
         </control>
 
-
-        <!-- =====================================================
-             AVATAR LIST
-             ===================================================== -->
-
+        <!-- Avatar list: small thumbnail + name -->
         <control type="list" id="50">
-
             <left>120</left>
-            <top>180</top>
+            <top>160</top>
             <width>720</width>
-            <height>650</height>
-
+            <height>770</height>
             <orientation>vertical</orientation>
-
-
-            <!-- =================================================
-                 NORMAL ITEM
-                 ================================================= -->
-
-            <itemlayout
-                width="720"
-                height="70">
-
+            <scrolltime>150</scrolltime>
+            <itemlayout width="720" height="80">
+                <control type="image">
+                    <left>15</left>
+                    <top>8</top>
+                    <width>64</width>
+                    <height>64</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[ListItem.Icon]</texture>
+                </control>
                 <control type="label">
-
-                    <left>25</left>
+                    <left>100</left>
                     <top>0</top>
-                    <width>670</width>
-                    <height>70</height>
-
+                    <width>600</width>
+                    <height>80</height>
                     <label>$INFO[ListItem.Label]</label>
-
                     <font>font25</font>
-
                     <textcolor>FFFFFFFF</textcolor>
-
-                    <align>left</align>
                     <aligny>center</aligny>
-
                 </control>
-
             </itemlayout>
-
-
-            <!-- =================================================
-                 FOCUSED ITEM
-                 ================================================= -->
-
-            <focusedlayout
-                width="720"
-                height="70">
-
-                <control type="label">
-
-                    <left>25</left>
-                    <top>0</top>
-                    <width>670</width>
-                    <height>70</height>
-
-                    <label>$INFO[ListItem.Label]</label>
-
-                    <font>font25</font>
-
-                    <textcolor>FF00A8FF</textcolor>
-
-                    <align>left</align>
-                    <aligny>center</aligny>
-
+            <focusedlayout width="720" height="80">
+                <control type="image">
+                    <width>720</width>
+                    <height>80</height>
+                    <texture colordiffuse="3300A8FF">white.png</texture>
+                    <visible>Control.HasFocus(50)</visible>
                 </control>
-
+                <control type="image">
+                    <left>15</left>
+                    <top>8</top>
+                    <width>64</width>
+                    <height>64</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[ListItem.Icon]</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>0</top>
+                    <width>600</width>
+                    <height>80</height>
+                    <label>$INFO[ListItem.Label]</label>
+                    <font>font25</font>
+                    <textcolor>FF00A8FF</textcolor>
+                    <aligny>center</aligny>
+                </control>
             </focusedlayout>
-
-
+            <onleft>50</onleft>
+            <onright>70</onright>
             <onup>50</onup>
             <ondown>50</ondown>
-
         </control>
 
-
-        <!-- =====================================================
-             PREVIEW
-             ===================================================== -->
-
-        <control type="image" id="60">
-
+        <!-- Preview of the highlighted avatar -->
+        <control type="image">
+            <left>1020</left>
+            <top>180</top>
+            <width>620</width>
+            <height>620</height>
+            <texture colordiffuse="33FFFFFF">white.png</texture>
+        </control>
+        <control type="image">
             <left>1030</left>
             <top>190</top>
             <width>600</width>
             <height>600</height>
-
             <aspectratio>keep</aspectratio>
-
+            <texture>$INFO[Container(50).ListItem.Icon]</texture>
         </control>
 
-
-        <!-- =====================================================
-             CANCEL
-             ===================================================== -->
-
         <control type="button" id="70">
-
             <left>1030</left>
             <top>880</top>
             <width>280</width>
             <height>80</height>
-
-            <label>Cancel</label>
-
+            <label>$INFO[Window.Property(btn_cancel)]</label>
             <font>font25</font>
-
-            <textcolor>FFFFFFFF</textcolor>
-
-            <focusedcolor>FF00A8FF</focusedcolor>
-
             <align>center</align>
             <aligny>center</aligny>
-
+            <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+            <texturefocus colordiffuse="FF00A8FF">white.png</texturefocus>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
             <onleft>50</onleft>
             <onright>71</onright>
             <onup>50</onup>
             <ondown>70</ondown>
-
         </control>
 
-
-        <!-- =====================================================
-             OK
-             ===================================================== -->
-
         <control type="button" id="71">
-
             <left>1330</left>
             <top>880</top>
             <width>280</width>
             <height>80</height>
-
-            <label>OK</label>
-
+            <label>$INFO[Window.Property(btn_ok)]</label>
             <font>font25</font>
-
-            <textcolor>FFFFFFFF</textcolor>
-
-            <focusedcolor>FF00A8FF</focusedcolor>
-
             <align>center</align>
             <aligny>center</aligny>
-
+            <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+            <texturefocus colordiffuse="FF00A8FF">white.png</texturefocus>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
             <onleft>70</onleft>
             <onright>71</onright>
             <onup>50</onup>
             <ondown>71</ondown>
-
         </control>
-
     </controls>
-
 </window>

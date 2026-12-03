@@ -1,0 +1,85 @@
+# Kodi Media Center language file
+# Addon Name: Avatar Selector
+# Addon id: script.avatar.selector
+# Addon Provider: The One Stop Team
+msgid ""
+msgstr ""
+"Project-Id-Version: script.avatar.selector\n"
+"Report-Msgid-Bugs-To: https://github.com/mitch-git1/theonestopteam/issues\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Applying an avatar"
+msgstr ""
+
+msgctxt "#30010"
+msgid "After choosing an avatar"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Kodi must restart to show the new picture. Force-close is the most reliable; Quit normally is gentler but Kodi may overwrite the change as it exits."
+msgstr ""
+
+msgctxt "#30012"
+msgid "Force-close Kodi (most reliable)"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Quit Kodi normally"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Select Profile Avatar"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30102"
+msgid "OK"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Avatar Selector"
+msgstr ""
+
+msgctxt "#30104"
+msgid "To apply the new picture Kodi will close immediately, like a crash, so it cannot overwrite the change. Anything unsaved is lost. Reopen Kodi afterwards. Continue?"
+msgstr ""
+
+msgctxt "#30105"
+msgid "To apply the new picture Kodi will quit now. Reopen Kodi afterwards. If the old picture is still shown, switch the addon setting to force-close. Continue?"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Please select an avatar first."
+msgstr ""
+
+msgctxt "#30107"
+msgid "Kodi's profiles.xml was not found. Create a profile first (Settings > Profiles) and try again."
+msgstr ""
+
+msgctxt "#30108"
+msgid "Could not find the profile '%s' in profiles.xml."
+msgstr ""
+
+msgctxt "#30109"
+msgid "Failed to save the avatar image."
+msgstr ""
+
+msgctxt "#30110"
+msgid "An error occurred: %s"
+msgstr ""
+
+msgctxt "#30111"
+msgid "No avatar images were found in the addon folder."
+msgstr ""

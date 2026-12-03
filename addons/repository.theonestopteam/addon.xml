@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.theonestopteam" name="the one stop repository" version="1.0.0" provider-name="the one stop team">
+<addon id="repository.theonestopteam" name="The One Stop Team Repository" version="1.1.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
-    <extension point="xbmc.addon.repository" name="The One Stop Repo">
+    <extension point="xbmc.addon.repository" name="The One Stop Team Repository">
         <dir>
             <info compressed="false">https://raw.githubusercontent.com/mitch-git1/theonestopteam/main/repo/zips/addons.xml</info>
             <checksum>https://raw.githubusercontent.com/mitch-git1/theonestopteam/main/repo/zips/addons.xml.md5</checksum>
@@ -11,14 +11,14 @@
         </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary>The One Stop Repo</summary>
-        <description>Official repository for The One Stop Team. Home of EDL Skipper and other Kodi tools.</description>
+        <summary lang="en_GB">Addons from The One Stop Team</summary>
+        <description lang="en_GB">Install and update The EDL Skipper, The Playback Watcher and Avatar Selector from one place.</description>
+        <disclaimer lang="en_GB">Third-party repository, not affiliated with or endorsed by Team Kodi. Addons are provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Provided as is, without warranty.</disclaimer>
         <license>MIT</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.0.0 - First release in the new repository layout.</news>
+        <news>v1.1.0 - Rebuilt repository: consistent branch URLs, valid addons.xml and automatic builds.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

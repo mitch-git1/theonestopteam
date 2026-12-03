@@ -1,0 +1,16 @@
+v1.1.0 (2026-12-03)
+- Rebuilt addon: same screens and features, rewritten and fixed code
+- Fixed: Back/Escape handling (the old dialog compared the action object to a number and never matched)
+- Fixed: Snooze now lasts the configured number of minutes (it used to be "until midnight" and was cleared when playback stopped)
+- Fixed: pausing/resuming no longer toggles the wrong way if the player state changed while the dialog was open
+- Fixed: the EDL file is looked up once per episode instead of once per second
+- Fixed: the episode counter resets after a long break and when you stop playback, and no longer ignores re-watching the same file
+- Fixed: the prompt also appears when you start an episode inside the outro
+- Changed: Back now means "continue watching"; the Stop key stops playback
+- New: option to carry on instead of stopping when nobody answers
+- New: configurable snooze length
+- New: all text is translatable (resources/language)
+- Removed: unused hidden episode_count setting
+
+v1.0.0
+- First release in the new repository layout (previously numbered 0.1.0)

@@ -1,94 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
     <defaultcontrol always="true">3012</defaultcontrol>
-
     <coordinates>
         <system>1</system>
-        <resolution>720p</resolution>
     </coordinates>
 
-    <!-- Slide from top -->
     <animation effect="slide" start="0,-200" end="0,0" time="300">WindowOpen</animation>
     <animation effect="slide" start="0,0" end="0,-200" time="200">WindowClose</animation>
 
     <controls>
-
-        <!-- OUTER BORDER -->
+        <!-- Outer border -->
         <control type="image">
-            <posx>20</posx>
-            <posy>10</posy>
+            <left>20</left>
+            <top>10</top>
             <width>1240</width>
             <height>160</height>
-            <texture>white.png</texture>
-            <colordiffuse>33FFFFFF</colordiffuse>
+            <texture colordiffuse="33FFFFFF">white.png</texture>
         </control>
 
-        <!-- INNER PANEL -->
+        <!-- Inner panel -->
         <control type="image">
-            <posx>24</posx>
-            <posy>14</posy>
+            <left>24</left>
+            <top>14</top>
             <width>1232</width>
             <height>152</height>
-            <texture>black.png</texture>
-            <colordiffuse>CC0F0F0F</colordiffuse>
+            <texture colordiffuse="E60F0F0F">white.png</texture>
         </control>
 
-        <!-- THUMB -->
+        <!-- Episode thumbnail -->
         <control type="image">
-            <posx>40</posx>
-            <posy>22</posy>
+            <left>40</left>
+            <top>22</top>
             <width>240</width>
             <height>135</height>
             <aspectratio>keep</aspectratio>
             <texture>$INFO[Window.Property(thumbnail)]</texture>
         </control>
 
-        <!-- HEADER -->
         <control type="label">
-            <posx>300</posx>
-            <posy>20</posy>
+            <left>300</left>
+            <top>20</top>
             <width>600</width>
             <height>24</height>
             <font>font24</font>
             <textcolor>FF8AB4F8</textcolor>
-            <label>NOW PLAYING</label>
+            <label>$INFO[Window.Property(header)]</label>
         </control>
 
-        <!-- SHOW TITLE -->
         <control type="label">
-            <posx>300</posx>
-            <posy>46</posy>
-            <width>900</width>
+            <left>300</left>
+            <top>46</top>
+            <width>560</width>
             <height>34</height>
             <font>font36</font>
             <label>$INFO[Window.Property(showtitle)]</label>
         </control>
 
-        <!-- EPISODE TITLE -->
         <control type="label">
-            <posx>300</posx>
-            <posy>84</posy>
-            <width>900</width>
+            <left>300</left>
+            <top>84</top>
+            <width>560</width>
             <height>28</height>
             <font>font28</font>
             <textcolor>FFBBBBBB</textcolor>
             <label>$INFO[Window.Property(episodetitle)]</label>
         </control>
 
-        <!-- SEASON / EPISODE -->
         <control type="label">
-            <posx>300</posx>
-            <posy>114</posy>
-            <width>400</width>
+            <left>300</left>
+            <top>114</top>
+            <width>560</width>
             <height>22</height>
             <font>font22</font>
             <textcolor>FF999999</textcolor>
-            <label>Season $INFO[Window.Property(season)] · Episode $INFO[Window.Property(episode)]</label>
+            <label>$INFO[Window.Property(subtitle)]</label>
         </control>
 
-        <!-- CLOCK -->
+        <!-- Clock -->
         <control type="label">
-            <posx>1050</posx>
-            <posy>20</posy>
+            <left>1050</left>
+            <top>20</top>
             <width>180</width>
             <height>22</height>
             <align>right</align>
@@ -97,94 +88,53 @@
             <label>$INFO[System.Time]</label>
         </control>
 
-        <!-- COUNTDOWN -->
+        <!-- Hide countdown -->
         <control type="label">
-            <posx>880</posx>
-            <posy>114</posy>
-            <width>300</width>
+            <left>880</left>
+            <top>114</top>
+            <width>340</width>
             <height>22</height>
             <font>font22</font>
-            <textcolor>FFBBBBBB</textcolor>
-            <label>Skipping intro in $INFO[Window.Property(countdown)]s</label>
+            <textcolor>FF999999</textcolor>
+            <label>$INFO[Window.Property(countdown_text)]</label>
         </control>
 
-        <!-- SKIP INTRO -->
         <control type="button" id="3012">
-            <posx>880</posx>
-            <posy>60</posy>
+            <left>880</left>
+            <top>60</top>
             <width>180</width>
             <height>48</height>
-
-            <label>SKIP INTRO</label>
+            <label>$INFO[Window.Property(btn_skip)]</label>
             <font>font24</font>
-
-            <!-- Navigation -->
+            <align>center</align>
+            <aligny>center</aligny>
+            <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+            <texturefocus colordiffuse="FF1DB954">white.png</texturefocus>
+            <textcolor>FFCCCCCC</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
             <onleft>3014</onleft>
             <onright>3014</onright>
             <onup>3012</onup>
             <ondown>3014</ondown>
-
-            <texturefocus>white.png</texturefocus>
-            <texturenofocus>white.png</texturenofocus>
-
-            <!-- Base -->
-            <colordiffuse>FF2A2A2A</colordiffuse>
-            <textcolor>FFCCCCCC</textcolor>
-
-            <!-- Focus -->
-            <focusedcolor>FF1DB954</focusedcolor>
-            <focusedtextcolor>FF000000</focusedtextcolor>
-
-            <!-- Animations -->
-            <animation effect="zoom" start="100" end="108" time="150">Focus</animation>
-            <animation effect="zoom" start="108" end="100" time="150">Unfocus</animation>
-
-            <animation effect="fade"
-                       start="100"
-                       end="85"
-                       time="700"
-                       loop="true"
-                       condition="Control.HasFocus(3012)">Focus</animation>
         </control>
 
-        <!-- CANCEL -->
         <control type="button" id="3014">
-            <posx>1080</posx>
-            <posy>60</posy>
+            <left>1080</left>
+            <top>60</top>
             <width>140</width>
             <height>48</height>
-
-            <label>CANCEL</label>
+            <label>$INFO[Window.Property(btn_cancel)]</label>
             <font>font24</font>
-
-            <!-- Navigation -->
+            <align>center</align>
+            <aligny>center</aligny>
+            <texturenofocus colordiffuse="FF3A3A3A">white.png</texturenofocus>
+            <texturefocus colordiffuse="FF8A8A8A">white.png</texturefocus>
+            <textcolor>FFCCCCCC</textcolor>
+            <focusedcolor>FFFFFFFF</focusedcolor>
             <onleft>3012</onleft>
             <onright>3012</onright>
             <onup>3012</onup>
             <ondown>3014</ondown>
-
-            <texturefocus>white.png</texturefocus>
-            <texturenofocus>white.png</texturenofocus>
-
-            <!-- Base -->
-            <colordiffuse>FF3A3A3A</colordiffuse>
-            <textcolor>FFCCCCCC</textcolor>
-
-            <!-- Focus -->
-            <focusedcolor>FF6A6A6A</focusedcolor>
-            <focusedtextcolor>FFFFFFFF</focusedtextcolor>
-
-            <!-- Animations -->
-            <animation effect="zoom" start="100" end="106" time="150">Focus</animation>
-            <animation effect="zoom" start="106" end="100" time="150">Unfocus</animation>
-
-            <animation effect="fade"
-                       start="100"
-                       end="88"
-                       time="700"
-                       loop="true"
-                       condition="Control.HasFocus(3014)">Focus</animation>
         </control>
-
     </controls>
 </window>

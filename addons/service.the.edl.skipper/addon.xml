@@ -1,44 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<addon
-    id="service.the.edl.skipper"
-    name="The EDL Skipper"
-    version="1.0.0"
-    provider-name="The One Stop Team">
-
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.the.edl.skipper" name="The EDL Skipper" version="1.1.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
-
-    <extension
-        point="xbmc.service"
-        library="service.py" />
-
+    <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
-        <summary>Show Skip Intro/Outro prompts or auto Skip Intro/Outro using EDL timestamps</summary>
-
-        <description>
-            Reads EDL files and shows Skip Intro / Skip Outro popups with buttons
-            or automatically skips intros and outros using EDL timestamps.
-        </description>
-
-        <platform>all</platform>
+        <summary lang="en_GB">Skip intros and outros using EDL files</summary>
+        <description lang="en_GB">Reads .edl files stored next to your videos and shows a Skip Intro / Skip Outro popup, or skips automatically, using the timestamps in those files. Intros use EDL action 2 and outros use action 4; all other EDL actions are left alone. Works great for TV shows and playlists, with an "Up next" card for the following episode.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Provided as is, without warranty.</disclaimer>
+        <platform>all</platform>
         <license>MIT</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.0.0 - First release in the new repository layout.</news>
-
+        <news>v1.1.0 - Rebuilt release. Fixes skipping backwards when resuming past an intro, wrong next-episode lookup, and one bad EDL line discarding the whole file. New: single Off / Popup / Auto setting per segment, translatable strings, visible button focus.</news>
         <assets>
             <icon>icon.png</icon>
-            <fanart>fanart.png</fanart>
-
-            <screenshot>resources/screenshots/screenshot-01-auto-skip-intro-popup.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-02-auto-skip-outro-popup.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-03-button-skip-outro-popup.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-04-button-skip-intro-popup.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-05-settings.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-06-settings.png</screenshot>
-            <screenshot>resources/screenshots/screenshot-07-settings.png</screenshot>
+            <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshots/screenshot-01-auto-skip-intro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-auto-skip-outro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-button-skip-outro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-04-button-skip-intro-popup.jpg</screenshot>
         </assets>
     </extension>
 </addon>

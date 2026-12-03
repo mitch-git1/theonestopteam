@@ -9,6 +9,11 @@ from helpers import ROOT
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build_repo  # noqa: E402
 
+try:
+    from PIL import Image
+except ImportError:  # Pillow is optional
+    Image = None
+
 
 class BuildToolTests(unittest.TestCase):
     def test_all_addons_validate(self):
@@ -70,6 +75,17 @@ class BuildToolTests(unittest.TestCase):
         self.assertNotEqual(buffer.getvalue(), data)
         self.assertTrue(build_repo.zips_equivalent(buffer.getvalue(), data))
         self.assertFalse(build_repo.zips_equivalent(b"not a zip", data))
+
+    @unittest.skipIf(Image is None, "Pillow not installed")
+    def test_asset_images_are_sane(self):
+        for addon_id in build_repo.addon_dirs():
+            base = os.path.join(build_repo.ADDONS_DIR, addon_id)
+            with Image.open(os.path.join(base, "icon.png")) as icon:
+                self.assertEqual(icon.size[0], icon.size[1], addon_id)
+            self.assertLessEqual(os.path.getsize(os.path.join(base, "icon.png")), 600 * 1024)
+            with Image.open(os.path.join(base, "fanart.jpg")) as fanart:
+                self.assertEqual(fanart.format, "JPEG")
+                self.assertAlmostEqual(fanart.size[0] / fanart.size[1], 16 / 9, places=2, msg=addon_id)
 
     def test_index_page_lists_only_the_repository_zip_the_way_kodi_reads_links(self):
         # Kodi's file browser reads '<a href="...">' links (href first), one per line.

@@ -1,0 +1,117 @@
+# Kodi Media Center language file
+# Addon Name: The EDL Skipper
+# Addon id: service.the.edl.skipper
+# Addon Provider: The One Stop Team
+msgid ""
+msgstr ""
+"Project-Id-Version: service.the.edl.skipper\n"
+"Report-Msgid-Bugs-To: https://github.com/mitch-git1/theonestopteam/issues\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Skipping"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Enable The EDL Skipper"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Turn the skipper on or off without disabling the addon."
+msgstr ""
+
+msgctxt "#30020"
+msgid "When an intro starts"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Choose what happens when an intro marker from an EDL file is reached."
+msgstr ""
+
+msgctxt "#30022"
+msgid "When an outro starts"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Choose what happens when an outro marker from an EDL file is reached."
+msgstr ""
+
+msgctxt "#30030"
+msgid "Do nothing"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Show a skip popup"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Skip automatically"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Popup timeout (seconds)"
+msgstr ""
+
+msgctxt "#30041"
+msgid "How long the skip popup stays on screen before it hides itself."
+msgstr ""
+
+msgctxt "#30050"
+msgid "Show a title card when skipping automatically"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Briefly show a Now watching or Up next card when an intro or outro is skipped automatically."
+msgstr ""
+
+msgctxt "#30100"
+msgid "SKIP INTRO"
+msgstr ""
+
+msgctxt "#30101"
+msgid "SKIP OUTRO"
+msgstr ""
+
+msgctxt "#30102"
+msgid "CANCEL"
+msgstr ""
+
+msgctxt "#30103"
+msgid "NOW PLAYING"
+msgstr ""
+
+msgctxt "#30104"
+msgid "UP NEXT"
+msgstr ""
+
+msgctxt "#30105"
+msgid "NOW WATCHING"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Season %s · Episode %s"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Hiding in %ds"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Auto skip intro"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Auto skip outro"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Skipping in %d..."
+msgstr ""
