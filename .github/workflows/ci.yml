@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["repo/**", "docs/**"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip --version
+
+      # Pull requests: the tests include a check that the committed repo/ and docs/
+      # output matches the sources (run `python tools/build_repo.py` locally to fix).
+      - name: Unit tests (pull request)
+        if: github.event_name == 'pull_request'
+        run: python -m unittest discover -s tests -v
+
+      # Pushes to main: rebuild first, then test the result, then commit it.
+      - name: Rebuild the repository
+        if: github.event_name == 'push'
+        run: python tools/build_repo.py
+
+      - name: Unit tests (push)
+        if: github.event_name == 'push'
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit the rebuilt repository
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo docs
+          git diff --cached --quiet || (git commit -m "Rebuild repository [skip ci]" && git push)

@@ -1,0 +1,4 @@
+v1.0.0
+- First release in the new repository layout
+- Fixed: every URL now uses the main branch (the old version mixed master and main)
+- Declares its dependency on xbmc.addon

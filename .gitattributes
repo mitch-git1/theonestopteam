@@ -1,0 +1,6 @@
+# Always LF: addons.xml.md5 is computed over exact bytes, so line endings must never change.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
