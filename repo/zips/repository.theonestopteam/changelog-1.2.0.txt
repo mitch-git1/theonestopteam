@@ -1,0 +1,13 @@
+v1.2.0 (2026-12-09)
+- New: icon, fanart and screenshot
+- Changed: the licence is now GPL-3.0-or-later (it was MIT)
+- Now installs The EDL Skipper, The Playback Watcher and Avatar Selector 1.2.0
+
+v1.1.0 (2026-12-03)
+- Rebuilt: every URL now uses the main branch (the old version mixed master and main)
+- The repository entry in addons.xml is now valid, so the repository can update itself
+- Declares its dependency on xbmc.addon
+- Smaller icon and fanart
+
+v1.0.0
+- First release in the new repository layout

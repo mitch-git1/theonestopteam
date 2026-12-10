@@ -28,7 +28,7 @@
                 <top>0</top>
                 <width>10</width>
                 <height>120</height>
-                <texture colordiffuse="FF7C4DFF">white.png</texture>
+                <texture colordiffuse="$INFO[Window.Property(colour_accent)]">white.png</texture>
             </control>
 
             <control type="label">
@@ -37,7 +37,7 @@
                 <width>550</width>
                 <height>30</height>
                 <font>font12</font>
-                <textcolor>FF7C4DFF</textcolor>
+                <textcolor>$INFO[Window.Property(colour_accent_solid)]</textcolor>
                 <label>$INFO[Window.Property(header)]</label>
             </control>
 

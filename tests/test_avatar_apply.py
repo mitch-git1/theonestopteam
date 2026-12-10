@@ -80,17 +80,26 @@ class ApplyAvatarTests(unittest.TestCase):
         self.assertTrue(os.path.exists(stale))
         self.assertEqual(self.thumbnail(), "old.png")
 
-    def test_close_kodi_methods(self):
+    def test_close_kodi_force_closes_and_never_uses_quit(self):
         original = os.__dict__["_exit"]
         exits = []
         os._exit = exits.append
         try:
-            gui.close_kodi(gui.EXIT_QUIT)
-            self.assertEqual((state.builtins, exits), (["Quit"], []))
-            gui.close_kodi(gui.EXIT_FORCE_CLOSE)
-            self.assertEqual(exits, [0])
+            gui.close_kodi()
+            self.assertEqual((state.builtins, exits), ([], [0]))
         finally:
             os._exit = original
+
+    def test_own_picture_with_an_odd_name_gets_a_safe_file_name(self):
+        self.write_profiles()
+        odd = os.path.join(self.tmp.name, "My Holiday (1).JPG")
+        with open(odd, "wb") as handle:
+            handle.write(b"\x89PNG\r\n\x1a\n")
+        gui.apply_avatar(odd, ".png")
+        name = os.path.basename(self.thumbnail())
+        self.assertTrue(name.startswith("avatar_") and name.endswith("_My_Holiday_1.png"), name)
+        self.assertTrue(os.path.exists(os.path.join(self.profile_dir, name)))
+
 
 
 if __name__ == "__main__":

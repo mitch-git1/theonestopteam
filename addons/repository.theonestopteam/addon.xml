@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.theonestopteam" name="The One Stop Team Repository" version="1.1.0" provider-name="The One Stop Team">
+<addon id="repository.theonestopteam" name="The One Stop Team Repository" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
@@ -15,13 +15,14 @@
         <description lang="en_GB">Install and update The EDL Skipper, The Playback Watcher and Avatar Selector from one place.</description>
         <disclaimer lang="en_GB">Third-party repository, not affiliated with or endorsed by Team Kodi. Addons are provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Rebuilt repository: consistent branch URLs, valid addons.xml and automatic builds.</news>
+        <news>v1.2.0 - New artwork and screenshots. Now also installs the updated EDL Skipper, Playback Watcher and Avatar Selector 1.2.0. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshots/screenshot-01-repository.jpg</screenshot>
         </assets>
     </extension>
 </addon>

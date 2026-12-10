@@ -1,3 +1,10 @@
+v1.2.0 (2026-12-09)
+- New: 120 copyright-free avatar pictures (CC0, from DiceBear) replace the 185 old ones; credits and licence details are in CREDITS.txt
+- New: "Choose my own image..." button (PNG, JPG or WebP; the real file type is checked; up to 10 MB)
+- Removed: the "quit normally" option and its settings; Kodi is always force-closed after you confirm
+- New: new icon, fanart and screenshots
+- Changed: the licence for the code is now GPL-3.0-or-later (it was MIT)
+
 v1.1.0 (2026-12-03)
 - Avatars are now sorted naturally (Avatar 2 before Avatar 10) and show a thumbnail in the list
 - The warning is shown when you press OK (and asks for confirmation) instead of on every start

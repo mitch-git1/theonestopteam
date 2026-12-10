@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+    <defaultcontrol always="true">201</defaultcontrol>
+
+    <controls>
+        <!-- Dim the screen -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1280</width>
+            <height>720</height>
+            <texture colordiffuse="CC000000">white.png</texture>
+        </control>
+
+        <control type="group">
+            <left>213</left>
+            <top>127</top>
+            <width>853</width>
+            <height>467</height>
+
+            <control type="image">
+                <width>853</width>
+                <height>467</height>
+                <texture colordiffuse="FF555555">white.png</texture>
+            </control>
+            <control type="image">
+                <left>2</left>
+                <top>2</top>
+                <width>849</width>
+                <height>463</height>
+                <texture colordiffuse="FF1C1C1C">white.png</texture>
+            </control>
+
+            <control type="label">
+                <left>27</left>
+                <top>16</top>
+                <width>800</width>
+                <height>29</height>
+                <font>font28</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window.Property(heading)]</label>
+            </control>
+
+            <!-- The big grid of solid colours: 30 columns x 15 rows -->
+            <control type="panel" id="100">
+                <left>27</left>
+                <top>60</top>
+                <width>600</width>
+                <height>300</height>
+                <orientation>vertical</orientation>
+                <onleft>100</onleft>
+                <onright>200</onright>
+                <onup>100</onup>
+                <ondown>100</ondown>
+                <itemlayout width="20" height="20">
+                    <control type="image">
+                        <left>1</left>
+                        <top>1</top>
+                        <width>18</width>
+                        <height>18</height>
+                        <texture colordiffuse="$INFO[ListItem.Property(swatch)]">white.png</texture>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="20" height="20">
+                    <control type="image">
+                        <width>20</width>
+                        <height>20</height>
+                        <texture colordiffuse="FFFFFFFF">white.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>3</left>
+                        <top>3</top>
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="$INFO[ListItem.Property(swatch)]">white.png</texture>
+                    </control>
+                </focusedlayout>
+            </control>
+
+            <control type="label">
+                <left>27</left>
+                <top>373</top>
+                <width>600</width>
+                <height>20</height>
+                <font>font22</font>
+                <textcolor>FFDDDDDD</textcolor>
+                <label>$INFO[Window.Property(code_text)]</label>
+            </control>
+
+            <!-- Buttons -->
+            <control type="grouplist" id="200">
+                <left>653</left>
+                <top>60</top>
+                <width>173</width>
+                <height>227</height>
+                <itemgap>7</itemgap>
+                <orientation>vertical</orientation>
+                <onleft>100</onleft>
+                <onright>200</onright>
+                <control type="button" id="201">
+                    <width>173</width>
+                    <height>37</height>
+                    <label>$INFO[Window.Property(btn_ok)]</label>
+                    <font>font22</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+                    <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                    <textcolor>FFDDDDDD</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                </control>
+                <control type="button" id="202">
+                    <width>173</width>
+                    <height>37</height>
+                    <label>$INFO[Window.Property(btn_cancel)]</label>
+                    <font>font22</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+                    <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                    <textcolor>FFDDDDDD</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                </control>
+                <control type="button" id="203">
+                    <width>173</width>
+                    <height>37</height>
+                    <label>$INFO[Window.Property(btn_opacity)]</label>
+                    <font>font22</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+                    <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                    <textcolor>FFDDDDDD</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                </control>
+                <control type="button" id="204">
+                    <width>173</width>
+                    <height>37</height>
+                    <label>$INFO[Window.Property(btn_code)]</label>
+                    <font>font22</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+                    <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                    <textcolor>FFDDDDDD</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                </control>
+                <control type="button" id="205">
+                    <width>173</width>
+                    <height>37</height>
+                    <label>$INFO[Window.Property(btn_reset)]</label>
+                    <font>font22</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+                    <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                    <textcolor>FFDDDDDD</textcolor>
+                    <focusedcolor>FF000000</focusedcolor>
+                </control>
+            </control>
+
+            <!-- Previews over a checkerboard, so transparency can be seen -->
+            <control type="label">
+                <left>653</left>
+                <top>300</top>
+                <width>80</width>
+                <height>19</height>
+                <font>font22</font>
+                <textcolor>FFBBBBBB</textcolor>
+                <label>$INFO[Window.Property(label_current)]</label>
+            </control>
+            <control type="label">
+                <left>747</left>
+                <top>300</top>
+                <width>80</width>
+                <height>19</height>
+                <font>font22</font>
+                <textcolor>FFBBBBBB</textcolor>
+                <label>$INFO[Window.Property(label_new)]</label>
+            </control>
+            <control type="image">
+                <left>653</left>
+                <top>323</top>
+                <width>80</width>
+                <height>60</height>
+                <texture>checker.png</texture>
+            </control>
+            <control type="image">
+                <left>653</left>
+                <top>323</top>
+                <width>80</width>
+                <height>60</height>
+                <texture colordiffuse="$INFO[Window.Property(current_colour)]">white.png</texture>
+            </control>
+            <control type="image">
+                <left>747</left>
+                <top>323</top>
+                <width>80</width>
+                <height>60</height>
+                <texture>checker.png</texture>
+            </control>
+            <control type="image">
+                <left>747</left>
+                <top>323</top>
+                <width>80</width>
+                <height>60</height>
+                <texture colordiffuse="$INFO[Window.Property(new_colour)]">white.png</texture>
+            </control>
+        </control>
+    </controls>
+</window>

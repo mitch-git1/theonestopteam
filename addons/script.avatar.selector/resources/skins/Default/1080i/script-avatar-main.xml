@@ -78,7 +78,7 @@
                 </control>
             </focusedlayout>
             <onleft>50</onleft>
-            <onright>70</onright>
+            <onright>72</onright>
             <onup>50</onup>
             <ondown>50</ondown>
         </control>
@@ -100,6 +100,25 @@
             <texture>$INFO[Container(50).ListItem.Icon]</texture>
         </control>
 
+        <control type="button" id="72">
+            <left>1030</left>
+            <top>805</top>
+            <width>580</width>
+            <height>60</height>
+            <label>$INFO[Window.Property(btn_custom)]</label>
+            <font>font25</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
+            <texturefocus colordiffuse="FF00A8FF">white.png</texturefocus>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
+            <onleft>50</onleft>
+            <onright>72</onright>
+            <onup>50</onup>
+            <ondown>70</ondown>
+        </control>
+
         <control type="button" id="70">
             <left>1030</left>
             <top>880</top>
@@ -115,7 +134,7 @@
             <focusedcolor>FF000000</focusedcolor>
             <onleft>50</onleft>
             <onright>71</onright>
-            <onup>50</onup>
+            <onup>72</onup>
             <ondown>70</ondown>
         </control>
 
@@ -134,7 +153,7 @@
             <focusedcolor>FF000000</focusedcolor>
             <onleft>70</onleft>
             <onright>71</onright>
-            <onup>50</onup>
+            <onup>72</onup>
             <ondown>71</ondown>
         </control>
     </controls>

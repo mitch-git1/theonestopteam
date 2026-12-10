@@ -23,6 +23,7 @@ class StillWatchingDialog(xbmcgui.WindowXMLDialog):
     def __init__(self, *args, **kwargs):
         super(StillWatchingDialog, self).__init__(*args)
         self._snooze_minutes = kwargs.get("snooze_minutes", 60)
+        self._colours = kwargs.get("colours") or {}
         self.result = None
 
     def onInit(self):
@@ -30,6 +31,8 @@ class StillWatchingDialog(xbmcgui.WindowXMLDialog):
         self.setProperty("btn_continue", tr(30101))
         self.setProperty("btn_stop", tr(30102))
         self.setProperty("btn_snooze", tr(30103, self._snooze_minutes))
+        for key, value in self._colours.items():
+            self.setProperty(key, value)
         self.setFocusId(BUTTON_CONTINUE)
 
     def set_countdown(self, seconds, will_stop):

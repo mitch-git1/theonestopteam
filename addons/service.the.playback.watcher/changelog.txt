@@ -1,3 +1,14 @@
+v1.2.0 (2026-12-09)
+- New: three ways to choose when it asks, one at a time: near the end of the episode, a little after the intro (the EDL intro end plus 30 seconds), or at a fixed time (ignores EDL files)
+- New: two fixed times, 1 to 15 minutes for episodes over 15 minutes and 1 to 5 minutes for episodes of 15 minutes or less (default 5 each); they are also the backup when there is no usable EDL marker
+- New: the prompt may appear up to 30 seconds after its trigger point, and a missed prompt stays owed to the next episode
+- New: choose the colours of the prompt with a built-in colour picker; "Reset all colours" brings back the defaults
+- New: the settings are split into groups
+- New: works on its own and together with The EDL Skipper, without either needing the other; the watcher waits while a skipper popup is showing (see docs/INTEROP.md)
+- Changed: near-the-end asks during episode N, the other two modes ask during episode N+1; the counter still resets when playback is stopped
+- New: new icon, fanart and screenshots
+- Changed: the licence for the code is now GPL-3.0-or-later (it was MIT)
+
 v1.1.0 (2026-12-03)
 - Rebuilt addon: same screens and features, rewritten and fixed code
 - Fixed: Back/Escape handling (the old dialog compared the action object to a number and never matched)

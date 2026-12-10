@@ -39,11 +39,14 @@ class TitleCardDialog(xbmcgui.WindowXMLDialog):
         super(TitleCardDialog, self).__init__(*args)
         self._meta = kwargs.get("meta") or {}
         self._header = kwargs.get("header", "")
+        self._colours = kwargs.get("colours") or {}
 
     def onInit(self):
         for key, value in _meta_properties(self._meta).items():
             self.setProperty(key, value)
         self.setProperty("header", self._header)
+        for key, value in self._colours.items():
+            self.setProperty(key, value)
 
 
 class SkipBannerDialog(xbmcgui.WindowXMLDialog):
@@ -53,6 +56,7 @@ class SkipBannerDialog(xbmcgui.WindowXMLDialog):
         super(SkipBannerDialog, self).__init__(*args)
         self._meta = kwargs.get("meta") or {}
         self._segment = kwargs.get("segment", "intro")
+        self._colours = kwargs.get("colours") or {}
         self.result = None
 
     def onInit(self):
@@ -63,6 +67,7 @@ class SkipBannerDialog(xbmcgui.WindowXMLDialog):
             "btn_skip": tr(30101 if outro else 30100),
             "btn_cancel": tr(30102),
         })
+        properties.update(self._colours)
         for key, value in properties.items():
             self.setProperty(key, value)
         self.setFocusId(BUTTON_SKIP)

@@ -17,7 +17,7 @@ msgid "General"
 msgstr ""
 
 msgctxt "#30001"
-msgid "Prompt"
+msgid "Watcher"
 msgstr ""
 
 msgctxt "#30010"
@@ -33,15 +33,15 @@ msgid "Ask after this many episodes"
 msgstr ""
 
 msgctxt "#30021"
-msgid "Show the prompt after every Nth episode you watch in a row."
+msgid "How many episodes in a row before the prompt appears. Near the end asks during the Nth episode; the other two ask in the episode after the Nth."
 msgstr ""
 
 msgctxt "#30022"
-msgid "Show prompt this long before the end (seconds)"
+msgid "Show prompt this long before the outro (seconds)"
 msgstr ""
 
 msgctxt "#30023"
-msgid "How long before the end of the episode, or before the outro if an EDL file marks one, the prompt appears."
+msgid "How long before the outro marker of an EDL file the prompt appears. Only used when asking near the end."
 msgstr ""
 
 msgctxt "#30024"
@@ -68,6 +68,42 @@ msgctxt "#30029"
 msgid "How long the Snooze button silences the prompt."
 msgstr ""
 
+msgctxt "#30030"
+msgid "When to ask"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Near the end: shortly before the outro marker of an EDL file. After the intro: 30 seconds after the EDL intro ends. At a fixed time: the set time into the episode, EDL files are ignored. Without a usable EDL marker the first two use the fixed time."
+msgstr ""
+
+msgctxt "#30032"
+msgid "Near the end of the episode"
+msgstr ""
+
+msgctxt "#30033"
+msgid "A little after the intro"
+msgstr ""
+
+msgctxt "#30034"
+msgid "At a fixed time"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Fixed time, episodes over 15 minutes (minutes)"
+msgstr ""
+
+msgctxt "#30036"
+msgid "How many minutes into an episode longer than 15 minutes the prompt appears when it asks at a fixed time or has no EDL marker to follow."
+msgstr ""
+
+msgctxt "#30037"
+msgid "Fixed time, episodes of 15 minutes or less (minutes)"
+msgstr ""
+
+msgctxt "#30038"
+msgid "The same for short episodes (15 minutes or less)."
+msgstr ""
+
 msgctxt "#30100"
 msgid "Are you still watching?"
 msgstr ""
@@ -90,4 +126,132 @@ msgstr ""
 
 msgctxt "#30105"
 msgid "Carrying on in %d seconds"
+msgstr ""
+
+msgctxt "#30040"
+msgid "When to ask"
+msgstr ""
+
+msgctxt "#30041"
+msgid "The prompt"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Mode"
+msgstr ""
+
+msgctxt "#30044"
+msgid "Timing"
+msgstr ""
+
+msgctxt "#30045"
+msgid "If nobody answers"
+msgstr ""
+
+msgctxt "#30046"
+msgid "Snooze"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Colours"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Prompt colours"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Border colour"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Border of the Are you still watching prompt, and its title. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30212"
+msgid "Button colour"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Colour of the buttons that are not selected. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30214"
+msgid "Selected button colour"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Colour of the button that is selected. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30216"
+msgid "Choose border colour..."
+msgstr ""
+
+msgctxt "#30217"
+msgid "Opens the colour picker for the border colour."
+msgstr ""
+
+msgctxt "#30218"
+msgid "Choose button colour..."
+msgstr ""
+
+msgctxt "#30219"
+msgid "Opens the colour picker for the button colour."
+msgstr ""
+
+msgctxt "#30220"
+msgid "Choose selected button colour..."
+msgstr ""
+
+msgctxt "#30221"
+msgid "Opens the colour picker for the selected button colour."
+msgstr ""
+
+msgctxt "#30222"
+msgid "Reset all colours"
+msgstr ""
+
+msgctxt "#30223"
+msgid "Puts all colours back to the original ones."
+msgstr ""
+
+msgctxt "#30230"
+msgid "OK"
+msgstr ""
+
+msgctxt "#30231"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30232"
+msgid "Opacity: %d%%"
+msgstr ""
+
+msgctxt "#30233"
+msgid "Enter code"
+msgstr ""
+
+msgctxt "#30234"
+msgid "Reset to default"
+msgstr ""
+
+msgctxt "#30235"
+msgid "Colour code (AARRGGBB)"
+msgstr ""
+
+msgctxt "#30236"
+msgid "That is not a valid colour code. Use 8 characters, 0-9 and A-F."
+msgstr ""
+
+msgctxt "#30237"
+msgid "Current"
+msgstr ""
+
+msgctxt "#30238"
+msgid "New"
+msgstr ""
+
+msgctxt "#30239"
+msgid "Code: %s"
 msgstr ""

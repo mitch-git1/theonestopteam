@@ -1,3 +1,11 @@
+v1.2.0 (2026-12-09)
+- New: choose the colours of the popups and title cards (border, button, selected button, title card accent) with a built-in colour picker; "Reset all colours" brings back the defaults
+- New: the settings are split into groups (General, Popups and cards, Colours)
+- New: works on its own and together with The Playback Watcher, without either needing the other (see docs/INTEROP.md)
+- Changed: only EDL actions 2 (intro) and 4 (outro) count; every other line is ignored, line by line, and the first valid line of each type is used
+- New: new icon, fanart and screenshots
+- Changed: the licence for the code is now GPL-3.0-or-later (it was MIT)
+
 v1.1.0 (2026-12-03)
 - Rebuilt addon: same screens and features, rewritten and fixed code
 - Fixed: resuming playback after an intro/outro no longer seeks backwards or shows a stale popup

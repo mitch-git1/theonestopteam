@@ -15,7 +15,7 @@
             <top>10</top>
             <width>1240</width>
             <height>160</height>
-            <texture colordiffuse="339E7CFF">white.png</texture>
+            <texture colordiffuse="$INFO[Window.Property(colour_border)]">white.png</texture>
         </control>
 
         <!-- Inner panel -->
@@ -97,8 +97,8 @@
             <font>font24</font>
             <align>center</align>
             <aligny>center</aligny>
-            <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
-            <texturefocus colordiffuse="FF7C4DFF">white.png</texturefocus>
+            <texturenofocus colordiffuse="$INFO[Window.Property(colour_button)]">white.png</texturenofocus>
+            <texturefocus colordiffuse="$INFO[Window.Property(colour_focus)]">white.png</texturefocus>
             <textcolor>FFCCCCCC</textcolor>
             <focusedcolor>FF000000</focusedcolor>
             <onleft>3014</onleft>

@@ -30,6 +30,10 @@ class State(object):
         self.jsonrpc = {}            # method -> result
         self.paths = {}              # special:// prefix -> real directory
         self.builtins = []
+        self.messages = []           # texts shown with Dialog().ok
+        self.browse_result = ""      # what the file browser returns
+        self.logs = []               # messages written with xbmc.log
+        self.home_props = {}         # Home window properties (the handshake flags)
 
     def __init__(self):
         self.reset()
@@ -58,7 +62,7 @@ def install():
     """Register fake xbmc* modules (idempotent) and return the shared State."""
     xbmc = types.ModuleType("xbmc")
     xbmc.LOGDEBUG, xbmc.LOGINFO, xbmc.LOGWARNING, xbmc.LOGERROR = 0, 1, 2, 3
-    xbmc.log = lambda *a, **k: None
+    xbmc.log = lambda message, level=1: state.logs.append(message)
     xbmc.sleep = lambda ms: None
     xbmc.getInfoLabel = lambda label: state.infolabels.get(label, "")
 
@@ -119,7 +123,7 @@ def install():
 
     class _Window(object):
         def __init__(self, *args, **kwargs):
-            self.props, self.focus = {}, None
+            self.props, self.focus, self.controls = {}, None, {}
 
         def show(self):
             state.shown.append(self)
@@ -134,10 +138,58 @@ def install():
         def setFocusId(self, control_id):
             self.focus = control_id
 
+        def getControl(self, control_id):
+            return self.controls.setdefault(control_id, _FakeList())
+
         def onInit(self):
             pass
 
-    xbmcgui.Window = _Window
+    class _FakeList(object):
+        """A list control: holds ListItems and remembers which one is selected."""
+        def __init__(self):
+            self.items, self.selected = [], 0
+
+        def reset(self):
+            self.items, self.selected = [], 0
+
+        def addItems(self, items):
+            self.items.extend(items)
+
+        def selectItem(self, index):
+            self.selected = index
+
+        def getSelectedItem(self):
+            return self.items[self.selected] if self.items else None
+
+    class _ListItem(object):
+        def __init__(self, label=""):
+            self.label, self.art, self.props = label, {}, {}
+
+        def setArt(self, art):
+            self.art = art
+
+        def setProperty(self, key, value):
+            self.props[key] = value
+
+        def getProperty(self, key):
+            return self.props.get(key, "")
+    xbmcgui.ListItem = _ListItem
+
+    class _HomeWindow(object):
+        """xbmcgui.Window(10000): every instance shares the same properties."""
+        def __init__(self, window_id=None):
+            pass
+
+        def setProperty(self, key, value):
+            state.home_props[key] = value
+
+        def getProperty(self, key):
+            return state.home_props.get(key, "")
+
+        def clearProperty(self, key):
+            state.home_props.pop(key, None)
+
+    xbmcgui.Window = _HomeWindow
     xbmcgui.WindowXMLDialog = type("WindowXMLDialog", (_Window,), {})
     xbmcgui.WindowXML = type("WindowXML", (_Window,), {})
 
@@ -149,7 +201,11 @@ def install():
             return True
 
         def ok(self, *args, **kwargs):
+            state.messages.append(args)
             return True
+
+        def browseSingle(self, *args, **kwargs):
+            return state.browse_result
     xbmcgui.Dialog = Dialog
 
     class Action(object):
@@ -176,7 +232,7 @@ def install():
 
         def _get(self, key):
             return state.settings[key]
-        getSettingBool = getSettingInt = _get
+        getSettingBool = getSettingInt = getSetting = _get
     xbmcaddon.Addon = Addon
 
     xbmcvfs = types.ModuleType("xbmcvfs")
@@ -215,9 +271,21 @@ def install():
         def read(self):
             return state.files[self._path]
 
+        def readBytes(self, count):
+            with open(self._path, "rb") as handle:
+                return bytearray(handle.read(count))
+
         def close(self):
             pass
     xbmcvfs.File = File
+
+    class Stat(object):
+        def __init__(self, path):
+            self._path = path
+
+        def st_size(self):
+            return os.path.getsize(self._path)
+    xbmcvfs.Stat = Stat
 
     for module in (xbmc, xbmcgui, xbmcaddon, xbmcvfs):
         sys.modules[module.__name__] = module

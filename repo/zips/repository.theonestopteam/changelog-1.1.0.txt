@@ -1,8 +1,0 @@
-v1.1.0 (2026-12-03)
-- Rebuilt: every URL now uses the main branch (the old version mixed master and main)
-- The repository entry in addons.xml is now valid, so the repository can update itself
-- Declares its dependency on xbmc.addon
-- Smaller icon and fanart
-
-v1.0.0
-- First release in the new repository layout

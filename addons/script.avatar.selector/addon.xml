@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.avatar.selector" name="Avatar Selector" version="1.1.0" provider-name="The One Stop Team">
+<addon id="script.avatar.selector" name="Avatar Selector" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -8,18 +8,19 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Pick a picture for your Kodi profile</summary>
-        <description lang="en_GB">Browse the bundled avatar pictures with a live preview and apply one to the profile you are signed in to. Kodi has to restart to show the new picture, so the addon asks before it closes Kodi.</description>
+        <description lang="en_GB">Browse the 120 bundled avatar pictures with a live preview, or choose a picture of your own (PNG, JPG or WebP), and apply it to the profile you are signed in to. Kodi has to restart to show the new picture, so the addon asks before it closes Kodi.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Edits Kodi's profiles.xml (a backup, profiles.xml.bak, is kept). Provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Avatars are sorted naturally, confirmation is asked when it matters, profiles.xml is backed up and replaced safely, and the way Kodi is closed can be chosen in the settings.</news>
+        <news>v1.2.0 - New pack of 120 CC0 avatar pictures (from DiceBear), a new "Choose my own image..." button (PNG, JPG or WebP), and Kodi is now always force-closed after you confirm (the quit-normally setting is gone). New artwork and screenshots. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshots/screenshot-01-image-picker.jpg</screenshot>
-            <screenshot>resources/screenshots/screenshot-02-addon-page.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-01-avatar-preview.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-avatar-list.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-addon-page.jpg</screenshot>
         </assets>
     </extension>
 </addon>

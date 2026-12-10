@@ -12,30 +12,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgctxt "#30000"
-msgid "General"
-msgstr ""
-
-msgctxt "#30001"
-msgid "Applying an avatar"
-msgstr ""
-
-msgctxt "#30010"
-msgid "After choosing an avatar"
-msgstr ""
-
-msgctxt "#30011"
-msgid "Kodi must restart to show the new picture. Force-close is the most reliable; Quit normally is gentler but Kodi may overwrite the change as it exits."
-msgstr ""
-
-msgctxt "#30012"
-msgid "Force-close Kodi (most reliable)"
-msgstr ""
-
-msgctxt "#30013"
-msgid "Quit Kodi normally"
-msgstr ""
-
 msgctxt "#30100"
 msgid "Select Profile Avatar"
 msgstr ""
@@ -54,10 +30,6 @@ msgstr ""
 
 msgctxt "#30104"
 msgid "To apply the new picture Kodi will close immediately, like a crash, so it cannot overwrite the change. Anything unsaved is lost. Reopen Kodi afterwards. Continue?"
-msgstr ""
-
-msgctxt "#30105"
-msgid "To apply the new picture Kodi will quit now. Reopen Kodi afterwards. If the old picture is still shown, switch the addon setting to force-close. Continue?"
 msgstr ""
 
 msgctxt "#30106"
@@ -82,4 +54,28 @@ msgstr ""
 
 msgctxt "#30111"
 msgid "No avatar images were found in the addon folder."
+msgstr ""
+
+msgctxt "#30112"
+msgid "Choose my own image..."
+msgstr ""
+
+msgctxt "#30113"
+msgid "Choose a picture for your profile"
+msgstr ""
+
+msgctxt "#30114"
+msgid "That file is not a PNG, JPG or WEBP picture."
+msgstr ""
+
+msgctxt "#30115"
+msgid "That picture is too big. The limit is %d MB."
+msgstr ""
+
+msgctxt "#30116"
+msgid "Could not read that file."
+msgstr ""
+
+msgctxt "#30117"
+msgid "Your picture: %s"
 msgstr ""

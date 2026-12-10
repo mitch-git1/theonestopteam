@@ -1,0 +1,37 @@
+AVATAR SELECTOR - CREDITS AND LICENCES
+======================================
+
+Bundled avatar pictures
+-----------------------
+Folder:   resources/media/avatars/  (120 PNG pictures, 256 x 256 pixels)
+Made by:  generated with DiceBear (https://www.dicebear.com/)
+Licence:  CC0 1.0 Universal (Public Domain Dedication)
+          https://creativecommons.org/publicdomain/zero/1.0/
+          Free for personal and commercial use, modification and
+          redistribution, without restrictions. Credit is not required;
+          it is given here with thanks.
+
+Styles used (20 pictures each):
+
+  Style        Artist        Licence
+  -----------  ------------  --------
+  Thumbs       DiceBear      CC0 1.0
+  Shape Face   DiceBear      CC0 1.0
+  Bears        DiceBear      CC0 1.0
+  Cats         DiceBear      CC0 1.0
+  Pixel Art    DiceBear      CC0 1.0
+  Notionists   Zoish         CC0 1.0
+
+Style pages: https://www.dicebear.com/styles/<style>
+(thumbs, shape-face, bears, cats, pixel-art, notionists)
+
+The same licence information in machine-readable form is in
+CC0_LICENSE_INFO.json (kept as received with the pack).
+
+Code
+----
+The addon code is licensed under the GPL-3.0-or-later, see LICENSE in the
+repository root. The avatar pictures above are NOT under the GPL;
+they are CC0 1.0.
+
+Not affiliated with or endorsed by Team Kodi or DiceBear.

@@ -66,5 +66,43 @@ class ThumbnailTests(unittest.TestCase):
         ET.fromstring(out)
 
 
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 8
+JPG = b"\xff\xd8\xff\xe0" + b"\x00" * 8
+WEBP = b"RIFF\x10\x00\x00\x00WEBPVP8 "
+
+
+class OwnImageHelperTests(unittest.TestCase):
+    def test_image_type_comes_from_the_content(self):
+        self.assertEqual(profiles.image_extension(PNG), ".png")
+        self.assertEqual(profiles.image_extension(JPG), ".jpg")
+        self.assertEqual(profiles.image_extension(WEBP), ".webp")
+        self.assertEqual(profiles.image_extension(bytearray(PNG)), ".png")
+
+    def test_other_files_are_not_images(self):
+        for header in (b"GIF89a......", b"%PDF-1.7....", b"hello world!", b"RIFF....WAVE", b"", None):
+            self.assertIsNone(profiles.image_extension(header), header)
+
+    def test_check_image(self):
+        self.assertIsNone(profiles.check_image(1000, PNG))
+        self.assertEqual(profiles.check_image(0, PNG), profiles.PROBLEM_UNREADABLE)
+        self.assertEqual(profiles.check_image(1000, b""), profiles.PROBLEM_UNREADABLE)
+        self.assertEqual(profiles.check_image(1000, b"not an image"), profiles.PROBLEM_NOT_IMAGE)
+        self.assertEqual(profiles.check_image(profiles.MAX_IMAGE_BYTES + 1, PNG), profiles.PROBLEM_TOO_BIG)
+        self.assertIsNone(profiles.check_image(profiles.MAX_IMAGE_BYTES, PNG))
+
+    def test_safe_filename(self):
+        self.assertEqual(profiles.safe_filename("avatar7.jpg"), "avatar7.jpg")
+        self.assertEqual(profiles.safe_filename("/home/me/My Pic (1).PNG"), "My_Pic_1.png")
+        self.assertEqual(profiles.safe_filename("smb://nas/share/\u00e9t\u00e9 2020.jpeg"), "t_2020.jpeg")
+        self.assertEqual(profiles.safe_filename("a" * 200 + ".png"), "a" * 40 + ".png")
+        self.assertEqual(profiles.safe_filename("???.png"), "picture.png")
+        self.assertEqual(profiles.safe_filename(""), "picture.png")
+
+    def test_safe_filename_uses_the_real_extension_when_given(self):
+        self.assertEqual(profiles.safe_filename("holiday.jpg", ".png"), "holiday.png")
+        self.assertEqual(profiles.safe_filename("holiday.gif"), "holiday.png")
+        self.assertEqual(profiles.safe_filename("holiday", ".webp"), "holiday.webp")
+
+
 if __name__ == "__main__":
     unittest.main()

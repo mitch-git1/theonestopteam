@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.the.playback.watcher" name="The Playback Watcher" version="1.1.0" provider-name="The One Stop Team">
+<addon id="service.the.playback.watcher" name="The Playback Watcher" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.python.script" library="picker.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Asks "Are you still watching?" during long TV binges</summary>
-        <description lang="en_GB">Counts the TV episodes you watch in a row and, every few episodes, pauses near the end to ask whether you are still watching. Choose to continue, stop, or snooze the question. If nobody answers, playback stops (or carries on, if you prefer). Uses the outro marker from an EDL file when one exists, otherwise the end of the episode.</description>
+        <description lang="en_GB">Counts the TV episodes you watch in a row and, every few episodes, pauses near the end to ask whether you are still watching. Choose to continue, stop, or snooze the question. If nobody answers, playback stops (or carries on, if you prefer). Choose when it asks: near the end (using the outro marker of an EDL file), a little after the intro, or at a fixed time. Works on its own and alongside The EDL Skipper. The colours of the prompt can be changed in the settings.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Rebuilt release. Snooze now lasts a set number of minutes, Back dismisses the prompt, and playback can carry on instead of stopping when nobody answers.</news>
+        <news>v1.2.0 - Three ways to choose when it asks (near the end, a little after the intro, or at a fixed time) with fixed-time backups when there is no usable EDL marker, works alone or together with The EDL Skipper, settings in groups, and colours for the prompt. New artwork and screenshots. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshots/screenshot-01-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-01-still-watching-prompt.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-when-to-ask.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-ask-modes.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-04-prompt-settings.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-05-prompt-colours.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-06-general-settings.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-07-addon-page.jpg</screenshot>
         </assets>
     </extension>
 </addon>

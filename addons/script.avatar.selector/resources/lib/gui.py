@@ -4,35 +4,27 @@ import os
 import time
 
 import xbmc
-import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
 from .common import ADDON_PATH, log, tr
-from .profiles import display_name, list_images, set_profile_thumbnail
+from .profiles import (MAX_IMAGE_MB, PROBLEM_NOT_IMAGE, PROBLEM_TOO_BIG, check_image,
+                       display_name, image_extension, list_images, safe_filename,
+                       set_profile_thumbnail)
 
 AVATARS_DIR = os.path.join(ADDON_PATH, "resources", "media", "avatars")
-
-EXIT_FORCE_CLOSE = 0
-EXIT_QUIT = 1
 
 LIST_ID = 50
 CANCEL_ID = 70
 OK_ID = 71
+CUSTOM_ID = 72
 
 
 class AvatarError(Exception):
     """A problem that should be shown to the user as-is."""
 
 
-def _exit_method():
-    try:
-        return xbmcaddon.Addon().getSettingInt("exit_method")
-    except Exception:
-        return EXIT_FORCE_CLOSE
-
-
-def apply_avatar(source_path):
+def apply_avatar(source_path, extension=None):
     """Make ``source_path`` the avatar of the active profile.
 
     The image is copied into the profile folder under a unique name (so Kodi's
@@ -49,7 +41,7 @@ def apply_avatar(source_path):
     with open(profiles_path, "rb") as handle:
         original_xml = handle.read()
 
-    filename = "avatar_%d_%s" % (int(time.time()), os.path.basename(source_path))
+    filename = "avatar_%d_%s" % (int(time.time()), safe_filename(source_path, extension))
     target_path = os.path.join(profile_dir, filename)
     new_xml, found = set_profile_thumbnail(original_xml, profile_name, os.path.normpath(target_path))
     if not found:
@@ -86,30 +78,40 @@ def _remove_old_avatars(profile_dir, keep):
         log("Could not clean up old avatars: %s" % exc, xbmc.LOGWARNING)
 
 
-def close_kodi(method):
+def close_kodi():
     """Close Kodi so it re-reads profiles.xml on the next start.
 
     Kodi keeps profiles.xml in memory and writes it back when it exits normally,
     which can undo our change. Force-closing skips that write-back; it is
     deliberately abrupt (the same effect as killing the process), which is why
-    the user has to confirm it first and why "Quit normally" is offered.
+    the user has to confirm it first. A normal "Quit" was tried and does not
+    work: the picture does not update.
     """
-    log("Closing Kodi (method %d)" % method)
-    if method == EXIT_QUIT:
-        xbmc.executebuiltin("Quit")
-        return
+    log("Closing Kodi (force-close)")
     xbmc.sleep(300)
     os._exit(0)
+
+
+def _read_header_and_size(path):
+    """The first bytes and the size of a file (works for network paths too)."""
+    handle = xbmcvfs.File(path)
+    try:
+        header = bytes(handle.readBytes(12))
+    finally:
+        handle.close()
+    return header, xbmcvfs.Stat(path).st_size()
 
 
 class AvatarSelectorWindow(xbmcgui.WindowXML):
     def __init__(self, *args, **kwargs):
         super(AvatarSelectorWindow, self).__init__(*args)
+        self._custom = None  # (path, extension) of the picture the user picked, if any
 
     def onInit(self):
         self.setProperty("title", tr(30100))
         self.setProperty("btn_cancel", tr(30101))
         self.setProperty("btn_ok", tr(30102))
+        self.setProperty("btn_custom", tr(30112))
         self._populate()
 
     def _populate(self):
@@ -120,11 +122,18 @@ class AvatarSelectorWindow(xbmcgui.WindowXML):
         except OSError as exc:
             log("Cannot read %s: %s" % (AVATARS_DIR, exc), xbmc.LOGERROR)
             names = []
-        if not names:
+        if not names and not self._custom:
             xbmcgui.Dialog().ok(tr(30103), tr(30111))
             self.close()
             return
         items = []
+        if self._custom:
+            path, extension = self._custom
+            item = xbmcgui.ListItem(label=tr(30117, os.path.basename(path.rstrip("/\\"))))
+            item.setArt({"thumb": path, "icon": path})
+            item.setProperty("AvatarPath", path)
+            item.setProperty("AvatarExt", extension)
+            items.append(item)
         for name in names:
             path = os.path.join(AVATARS_DIR, name)
             item = xbmcgui.ListItem(label=display_name(name))
@@ -132,7 +141,11 @@ class AvatarSelectorWindow(xbmcgui.WindowXML):
             item.setProperty("AvatarPath", path)
             items.append(item)
         avatar_list.addItems(items)
-        self.setFocusId(LIST_ID)
+        if self._custom:
+            avatar_list.selectItem(0)  # the preview shows it; OK applies it
+            self.setFocusId(OK_ID)
+        else:
+            self.setFocusId(LIST_ID)
 
     def onClick(self, controlId):
         if controlId == LIST_ID:
@@ -141,17 +154,43 @@ class AvatarSelectorWindow(xbmcgui.WindowXML):
             self.close()
         elif controlId == OK_ID:
             self._apply_selected()
+        elif controlId == CUSTOM_ID:
+            self._choose_own_image()
+
+    def _choose_own_image(self):
+        """Let the user pick a picture file; it is checked, then shown as the first list entry."""
+        dialog = xbmcgui.Dialog()
+        path = dialog.browseSingle(2, tr(30113), "files", ".png|.jpg|.jpeg|.webp", False, False, "")
+        if not path:
+            return  # cancelled
+        try:
+            header, size = _read_header_and_size(path)
+        except Exception as exc:
+            log("Cannot read the picked file %s: %r" % (path, exc), xbmc.LOGWARNING)
+            dialog.ok(tr(30103), tr(30116))
+            return
+        problem = check_image(size, header)
+        if problem == PROBLEM_TOO_BIG:
+            dialog.ok(tr(30103), tr(30115, MAX_IMAGE_MB))
+            return
+        if problem == PROBLEM_NOT_IMAGE:
+            dialog.ok(tr(30103), tr(30114))
+            return
+        if problem:
+            dialog.ok(tr(30103), tr(30116))
+            return
+        self._custom = (path, image_extension(header))
+        self._populate()
 
     def _apply_selected(self):
         item = self.getControl(LIST_ID).getSelectedItem()
         if item is None:
             xbmcgui.Dialog().ok(tr(30103), tr(30106))
             return
-        method = _exit_method()
-        if not xbmcgui.Dialog().yesno(tr(30103), tr(30104 if method == EXIT_FORCE_CLOSE else 30105)):
+        if not xbmcgui.Dialog().yesno(tr(30103), tr(30104)):
             return
         try:
-            apply_avatar(item.getProperty("AvatarPath"))
+            apply_avatar(item.getProperty("AvatarPath"), item.getProperty("AvatarExt") or None)
         except AvatarError as exc:
             xbmcgui.Dialog().ok(tr(30103), str(exc))
             return
@@ -160,7 +199,7 @@ class AvatarSelectorWindow(xbmcgui.WindowXML):
             xbmcgui.Dialog().ok(tr(30103), tr(30110, exc))
             return
         self.close()
-        close_kodi(method)
+        close_kodi()
 
 
 def run():

@@ -10,7 +10,10 @@ import xbmcvfs
 
 from . import edl, library
 from .common import ADDON_PATH, log, tr
+from .flags import SKIPPER_FLAG, WATCHER_FLAG, FlagBoard
 from .settings import MODE_AUTO, MODE_OFF, MODE_POPUP, Settings, SettingsMonitor
+from .colour_picker import colour_properties
+from .colours import popup_colours
 from .ui import SkipBannerDialog, TitleCardDialog
 
 POLL_SECONDS = 0.2
@@ -18,6 +21,8 @@ AUTO_NOTICE_SECONDS = 3.0      # "Skipping in 3.. 2.. 1.." before an automatic s
 OUTRO_CARD_LEAD_SECONDS = 3.5  # show the "Up next" card this long before an automatic outro skip
 TITLE_CARD_SECONDS = 3.0       # how long the card stays after an automatic intro skip
 MIN_REMAINING_SECONDS = 1.0    # a segment that is almost over is not worth skipping
+NOTICE_SECONDS = 1.0           # how long one "Skipping in N" notification stays on screen
+HOME_WINDOW_ID = 10000
 SKIN, RESOLUTION = "default", "720p"
 
 
@@ -53,6 +58,9 @@ class SkipperService(object):
         self.settings = Settings()
         self.monitor = SettingsMonitor(self.settings)
         self.player = SkipperPlayer(self)
+        # Tells the Playback Watcher when a skipper dialog is on screen (docs/INTEROP.md).
+        self.flags = FlagBoard(xbmcgui.Window(HOME_WINDOW_ID), SKIPPER_FLAG, WATCHER_FLAG)
+        self._flag_up = False
         self._reset()
 
     # ------------------------------------------------------------------ state
@@ -65,6 +73,8 @@ class SkipperService(object):
         self.popup = None
         self.outro_card = None
         self.title_card = None  # (dialog, hide_at)
+        self.notice_until = 0.0  # a "Skipping in N" notification is on screen until then
+        self._sync_flag()
 
     def _close_dialog(self, dialog):
         if dialog is None:
@@ -115,18 +125,43 @@ class SkipperService(object):
         finally:
             handle.close()
 
+    # ---------------------------------------------------- handshake (INTEROP)
+    def _is_busy(self):
+        """True while any skipper dialog or notification is on screen."""
+        return bool(self.popup or self.outro_card or self.title_card
+                    or time.monotonic() < self.notice_until)
+
+    def _sync_flag(self):
+        """Raise the "busy" flag while a dialog is up, lower it once when it is gone."""
+        if self._is_busy():
+            self.flags.raise_flag()
+            self._flag_up = True
+        elif self._flag_up:
+            self.flags.lower_flag()
+            self._flag_up = False
+
     # -------------------------------------------------------------- main loop
     def run(self):
         log("Service started")
-        while not self.monitor.waitForAbort(POLL_SECONDS):
-            try:
-                self._tick()
-            except Exception:
-                log("Unexpected error:\n%s" % traceback.format_exc(), xbmc.LOGERROR)
-        self._close_all()
+        self.flags.lower_flag()  # drop anything left over from an earlier run
+        try:
+            while not self.monitor.waitForAbort(POLL_SECONDS):
+                try:
+                    self._tick()
+                except Exception:
+                    log("Unexpected error:\n%s" % traceback.format_exc(), xbmc.LOGERROR)
+            self._close_all()
+        finally:
+            self.flags.lower_flag()
         log("Service stopped")
 
     def _tick(self):
+        try:
+            self._tick_core()
+        finally:
+            self._sync_flag()
+
+    def _tick_core(self):
         playing = self.player.isPlayingVideo()
         self._update_dialogs(playing)
         if not (playing and self.segments and self.settings.enabled):
@@ -168,20 +203,22 @@ class SkipperService(object):
                 self.notified.add(marker)
                 heading = tr(30108 if segment.kind == "intro" else 30109)
                 xbmcgui.Dialog().notification(heading, tr(30110, step), xbmcgui.NOTIFICATION_INFO, 1000, False)
+                self.notice_until = time.monotonic() + NOTICE_SECONDS
         if (segment.kind == "outro" and self.settings.title_card and self.outro_card is None
                 and 0 < until <= OUTRO_CARD_LEAD_SECONDS):
-            self.outro_card = self._show_card("skip_title_outro.xml", self.next_meta or self.meta, tr(30104))
+            self.outro_card = self._show_card("skip_title_outro.xml", self.next_meta or self.meta, tr(30104), "outro")
 
     def _auto_skip(self, segment):
         log("Auto-skipping %s" % segment.kind)
         self._seek_to(segment.end)
         self._mark_done(segment)
         if segment.kind == "intro" and self.settings.title_card:
-            card = self._show_card("skip_title_intro.xml", self.meta, tr(30105))
+            card = self._show_card("skip_title_intro.xml", self.meta, tr(30105), "intro")
             self.title_card = (card, time.monotonic() + TITLE_CARD_SECONDS)
 
-    def _show_card(self, xml_name, meta, header):
-        card = TitleCardDialog(xml_name, ADDON_PATH, SKIN, RESOLUTION, meta=meta, header=header)
+    def _show_card(self, xml_name, meta, header, kind):
+        card = TitleCardDialog(xml_name, ADDON_PATH, SKIN, RESOLUTION, meta=meta, header=header,
+                               colours=colour_properties(popup_colours(self.settings.colours, kind)))
         card.show()
         return card
 
@@ -202,6 +239,7 @@ class SkipperService(object):
             ADDON_PATH, SKIN, RESOLUTION,
             meta=(self.next_meta or self.meta) if outro else self.meta,
             segment=segment.kind,
+            colours=colour_properties(popup_colours(self.settings.colours, segment.kind)),
         )
         dialog.show()
         self.popup = _Popup(dialog, segment, time.monotonic() + self.settings.popup_timeout)

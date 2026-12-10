@@ -115,3 +115,175 @@ msgstr ""
 msgctxt "#30110"
 msgid "Skipping in %d..."
 msgstr ""
+
+msgctxt "#30200"
+msgid "Popups and cards"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Skip popup"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Title card"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Colours"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Intro popup and title card"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Outro popup and title card"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Reset"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Border colour"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Border of the skip popup. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30212"
+msgid "Button colour"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Colour of the Skip button when it is not selected. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30214"
+msgid "Selected button colour"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Colour of the Skip button when it is selected. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30224"
+msgid "Title card accent colour"
+msgstr ""
+
+msgctxt "#30225"
+msgid "Colour of the stripe and the small heading on the Now watching or Up next card. Colour code: two digits for opacity (FF is solid), then red, green and blue, for example FF4FC3F7. Use the Choose button below it to pick it with the colour picker."
+msgstr ""
+
+msgctxt "#30226"
+msgid "Choose title card accent colour..."
+msgstr ""
+
+msgctxt "#30227"
+msgid "Opens the colour picker for the title card accent colour."
+msgstr ""
+
+msgctxt "#30240"
+msgid "Intro popup: border colour"
+msgstr ""
+
+msgctxt "#30241"
+msgid "Intro popup: button colour"
+msgstr ""
+
+msgctxt "#30242"
+msgid "Intro popup: selected button colour"
+msgstr ""
+
+msgctxt "#30243"
+msgid "Intro title card: accent colour"
+msgstr ""
+
+msgctxt "#30244"
+msgid "Outro popup: border colour"
+msgstr ""
+
+msgctxt "#30245"
+msgid "Outro popup: button colour"
+msgstr ""
+
+msgctxt "#30246"
+msgid "Outro popup: selected button colour"
+msgstr ""
+
+msgctxt "#30247"
+msgid "Outro title card: accent colour"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Choose border colour..."
+msgstr ""
+
+msgctxt "#30217"
+msgid "Opens the colour picker for the border colour."
+msgstr ""
+
+msgctxt "#30218"
+msgid "Choose button colour..."
+msgstr ""
+
+msgctxt "#30219"
+msgid "Opens the colour picker for the button colour."
+msgstr ""
+
+msgctxt "#30220"
+msgid "Choose selected button colour..."
+msgstr ""
+
+msgctxt "#30221"
+msgid "Opens the colour picker for the selected button colour."
+msgstr ""
+
+msgctxt "#30222"
+msgid "Reset all colours"
+msgstr ""
+
+msgctxt "#30223"
+msgid "Puts all colours back to the original ones."
+msgstr ""
+
+msgctxt "#30230"
+msgid "OK"
+msgstr ""
+
+msgctxt "#30231"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30232"
+msgid "Opacity: %d%%"
+msgstr ""
+
+msgctxt "#30233"
+msgid "Enter code"
+msgstr ""
+
+msgctxt "#30234"
+msgid "Reset to default"
+msgstr ""
+
+msgctxt "#30235"
+msgid "Colour code (AARRGGBB)"
+msgstr ""
+
+msgctxt "#30236"
+msgid "That is not a valid colour code. Use 8 characters, 0-9 and A-F."
+msgstr ""
+
+msgctxt "#30237"
+msgid "Current"
+msgstr ""
+
+msgctxt "#30238"
+msgid "New"
+msgstr ""
+
+msgctxt "#30239"
+msgid "Code: %s"
+msgstr ""

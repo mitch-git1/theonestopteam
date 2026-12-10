@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.theonestopteam" name="The One Stop Team Repository" version="1.1.0" provider-name="The One Stop Team">
+<addon id="repository.theonestopteam" name="The One Stop Team Repository" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
@@ -16,17 +16,18 @@
         <description lang="en_GB">Install and update The EDL Skipper, The Playback Watcher and Avatar Selector from one place.</description>
         <disclaimer lang="en_GB">Third-party repository, not affiliated with or endorsed by Team Kodi. Addons are provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Rebuilt repository: consistent branch URLs, valid addons.xml and automatic builds.</news>
+        <news>v1.2.0 - New artwork and screenshots. Now also installs the updated EDL Skipper, Playback Watcher and Avatar Selector 1.2.0. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshots/screenshot-01-repository.jpg</screenshot>
         </assets>
     </extension>
 </addon>
-<addon id="script.avatar.selector" name="Avatar Selector" version="1.1.0" provider-name="The One Stop Team">
+<addon id="script.avatar.selector" name="Avatar Selector" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -35,63 +36,75 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Pick a picture for your Kodi profile</summary>
-        <description lang="en_GB">Browse the bundled avatar pictures with a live preview and apply one to the profile you are signed in to. Kodi has to restart to show the new picture, so the addon asks before it closes Kodi.</description>
+        <description lang="en_GB">Browse the 120 bundled avatar pictures with a live preview, or choose a picture of your own (PNG, JPG or WebP), and apply it to the profile you are signed in to. Kodi has to restart to show the new picture, so the addon asks before it closes Kodi.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Edits Kodi's profiles.xml (a backup, profiles.xml.bak, is kept). Provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Avatars are sorted naturally, confirmation is asked when it matters, profiles.xml is backed up and replaced safely, and the way Kodi is closed can be chosen in the settings.</news>
+        <news>v1.2.0 - New pack of 120 CC0 avatar pictures (from DiceBear), a new "Choose my own image..." button (PNG, JPG or WebP), and Kodi is now always force-closed after you confirm (the quit-normally setting is gone). New artwork and screenshots. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshots/screenshot-01-image-picker.jpg</screenshot>
-            <screenshot>resources/screenshots/screenshot-02-addon-page.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-01-avatar-preview.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-avatar-list.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-addon-page.jpg</screenshot>
         </assets>
     </extension>
 </addon>
-<addon id="service.the.edl.skipper" name="The EDL Skipper" version="1.1.0" provider-name="The One Stop Team">
+<addon id="service.the.edl.skipper" name="The EDL Skipper" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.python.script" library="picker.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Skip intros and outros using EDL files</summary>
-        <description lang="en_GB">Reads .edl files stored next to your videos and shows a Skip Intro / Skip Outro popup, or skips automatically, using the timestamps in those files. Intros use EDL action 2 and outros use action 4; all other EDL actions are left alone. Works great for TV shows and playlists, with an "Up next" card for the following episode.</description>
+        <description lang="en_GB">Reads .edl files stored next to your videos and shows a Skip Intro / Skip Outro popup, or skips automatically, using the timestamps in those files. Intros use EDL action 2 and outros use action 4; all other EDL actions are left alone. Works great for TV shows and playlists, with an "Up next" card for the following episode. Works on its own and alongside The Playback Watcher. The colours of the popups and title cards can be changed in the settings.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Rebuilt release. Fixes skipping backwards when resuming past an intro, wrong next-episode lookup, and one bad EDL line discarding the whole file. New: single Off / Popup / Auto setting per segment, translatable strings, visible button focus.</news>
+        <news>v1.2.0 - Choose the colours of the popups and title cards (with a built-in colour picker), settings in groups, works alone or together with The Playback Watcher, and the first valid intro and outro line of an EDL file is used. New artwork and screenshots. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshots/screenshot-01-auto-skip-intro-popup.jpg</screenshot>
-            <screenshot>resources/screenshots/screenshot-02-auto-skip-outro-popup.jpg</screenshot>
-            <screenshot>resources/screenshots/screenshot-03-button-skip-outro-popup.jpg</screenshot>
-            <screenshot>resources/screenshots/screenshot-04-button-skip-intro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-01-intro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-outro-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-auto-skip-intro.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-04-auto-skip-outro.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-05-settings.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-06-popup-colours.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-07-addon-page.jpg</screenshot>
         </assets>
     </extension>
 </addon>
-<addon id="service.the.playback.watcher" name="The Playback Watcher" version="1.1.0" provider-name="The One Stop Team">
+<addon id="service.the.playback.watcher" name="The Playback Watcher" version="1.2.0" provider-name="The One Stop Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.python.script" library="picker.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Asks "Are you still watching?" during long TV binges</summary>
-        <description lang="en_GB">Counts the TV episodes you watch in a row and, every few episodes, pauses near the end to ask whether you are still watching. Choose to continue, stop, or snooze the question. If nobody answers, playback stops (or carries on, if you prefer). Uses the outro marker from an EDL file when one exists, otherwise the end of the episode.</description>
+        <description lang="en_GB">Counts the TV episodes you watch in a row and, every few episodes, pauses near the end to ask whether you are still watching. Choose to continue, stop, or snooze the question. If nobody answers, playback stops (or carries on, if you prefer). Choose when it asks: near the end (using the outro marker of an EDL file), a little after the intro, or at a fixed time. Works on its own and alongside The EDL Skipper. The colours of the prompt can be changed in the settings.</description>
         <disclaimer lang="en_GB">Third-party addon, not affiliated with or endorsed by Team Kodi. Provided as is, without warranty.</disclaimer>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
         <website>https://github.com/mitch-git1/theonestopteam</website>
         <source>https://github.com/mitch-git1/theonestopteam</source>
-        <news>v1.1.0 - Rebuilt release. Snooze now lasts a set number of minutes, Back dismisses the prompt, and playback can carry on instead of stopping when nobody answers.</news>
+        <news>v1.2.0 - Three ways to choose when it asks (near the end, a little after the intro, or at a fixed time) with fixed-time backups when there is no usable EDL marker, works alone or together with The EDL Skipper, settings in groups, and colours for the prompt. New artwork and screenshots. Licence is now GPL-3.0-or-later.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshots/screenshot-01-popup.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-01-still-watching-prompt.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02-when-to-ask.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03-ask-modes.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-04-prompt-settings.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-05-prompt-colours.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-06-general-settings.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-07-addon-page.jpg</screenshot>
         </assets>
     </extension>
 </addon>

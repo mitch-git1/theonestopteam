@@ -3,6 +3,8 @@
 import xbmc
 import xbmcaddon
 
+from .colour_picker import read_colours
+
 MODE_OFF = 0
 MODE_POPUP = 1
 MODE_AUTO = 2
@@ -26,6 +28,7 @@ class Settings(object):
         self.outro_mode = _read(addon.getSettingInt, "outro_mode", MODE_POPUP)
         self.popup_timeout = max(1, _read(addon.getSettingInt, "popup_timeout", 5))
         self.title_card = _read(addon.getSettingBool, "title_card", True)
+        self.colours = read_colours(addon)
 
     def mode_for(self, kind):
         return self.outro_mode if kind == "outro" else self.intro_mode

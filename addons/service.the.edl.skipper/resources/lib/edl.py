@@ -11,8 +11,10 @@ File format (one segment per line, whitespace separated)::
 
 ``start`` / ``end`` are seconds (``95``, ``95.5``) or clock times
 (``1:35``, ``0:01:35.5``). ``action`` 2 marks an intro and 4 an outro. Every
-other action is ignored here so ordinary EDL files (cuts, mutes, commercial
-breaks) keep working. Lines starting with ``#`` are comments.
+other action is ignored, line by line, so ordinary EDL files (cuts, mutes,
+commercial breaks) keep working. Only the FIRST valid intro line and the
+FIRST valid outro line of a file are used; further lines of the same kind are
+ignored. Lines starting with ``#`` are comments.
 """
 import math
 import os
@@ -75,16 +77,20 @@ def _parse_time(token):
 
 
 def parse_edl(text, on_error=None):
-    """Parse EDL text and return a list of intro/outro Segments sorted by start.
+    """Parse EDL text and return at most one intro and one outro Segment.
 
-    Malformed lines are skipped one by one (reported through ``on_error`` if
-    given) so a single typo never discards the rest of the file.
+    The first valid intro line (action 2) and the first valid outro line
+    (action 4), in file order, are used; the list is sorted by start. Lines
+    with any other action are skipped, and so are malformed lines and extra
+    intro/outro lines (all reported through ``on_error`` if given, except other
+    actions) so a single typo never discards the rest of the file.
     """
     if isinstance(text, bytes):
         text = text.decode("utf-8", "replace")
     text = text.lstrip("\ufeff")
 
     segments = []
+    seen_kinds = set()
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line:
@@ -106,6 +112,11 @@ def parse_edl(text, on_error=None):
             if on_error:
                 on_error("EDL line %d ignored (%s): %r" % (number, exc, raw))
             continue
+        if kind in seen_kinds:
+            if on_error:
+                on_error("EDL line %d ignored (only the first %s line is used): %r" % (number, kind, raw))
+            continue
+        seen_kinds.add(kind)
         segments.append(Segment(kind, start, end))
 
     segments.sort(key=lambda segment: segment.start)
@@ -117,4 +128,12 @@ def first_outro_start(segments):
     for segment in segments:
         if segment.kind == "outro":
             return segment.start
+    return None
+
+
+def first_intro_end(segments):
+    """End time (seconds) of the first intro segment, or None."""
+    for segment in segments:
+        if segment.kind == "intro":
+            return segment.end
     return None

@@ -22,7 +22,7 @@
             <control type="image">
                 <width>800</width>
                 <height>420</height>
-                <texture colordiffuse="FF4FC3F7">white.png</texture>
+                <texture colordiffuse="$INFO[Window.Property(colour_border)]">white.png</texture>
             </control>
             <control type="image">
                 <left>3</left>
@@ -39,7 +39,7 @@
                 <height>50</height>
                 <align>center</align>
                 <font>font36_title</font>
-                <textcolor>FF4FC3F7</textcolor>
+                <textcolor>$INFO[Window.Property(colour_border_solid)]</textcolor>
                 <label>$INFO[Window.Property(title)]</label>
             </control>
 
@@ -62,8 +62,8 @@
                 <label>$INFO[Window.Property(btn_continue)]</label>
                 <align>center</align>
                 <aligny>center</aligny>
-                <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
-                <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                <texturenofocus colordiffuse="$INFO[Window.Property(colour_button)]">white.png</texturenofocus>
+                <texturefocus colordiffuse="$INFO[Window.Property(colour_focus)]">white.png</texturefocus>
                 <textcolor>FFDDDDDD</textcolor>
                 <focusedcolor>FF000000</focusedcolor>
                 <onup>2001</onup>
@@ -80,8 +80,8 @@
                 <label>$INFO[Window.Property(btn_stop)]</label>
                 <align>center</align>
                 <aligny>center</aligny>
-                <texturenofocus colordiffuse="FF2A2A2A">white.png</texturenofocus>
-                <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                <texturenofocus colordiffuse="$INFO[Window.Property(colour_button)]">white.png</texturenofocus>
+                <texturefocus colordiffuse="$INFO[Window.Property(colour_focus)]">white.png</texturefocus>
                 <textcolor>FFDDDDDD</textcolor>
                 <focusedcolor>FF000000</focusedcolor>
                 <onup>2002</onup>
@@ -99,7 +99,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <texturenofocus colordiffuse="FF1F1F1F">white.png</texturenofocus>
-                <texturefocus colordiffuse="FF4FC3F7">white.png</texturefocus>
+                <texturefocus colordiffuse="$INFO[Window.Property(colour_focus)]">white.png</texturefocus>
                 <textcolor>FFCCCCCC</textcolor>
                 <focusedcolor>FF000000</focusedcolor>
                 <onup>2001</onup>

@@ -52,6 +52,41 @@ class ParseEdlTests(unittest.TestCase):
         a, b = edl.parse_edl("10 20 2\n10 20 4\n")
         self.assertNotEqual(a.key, b.key)
 
+    # --- 1.2.0 (D-023): only the first valid intro and the first valid outro count ---
+
+    def test_only_the_first_intro_and_first_outro_are_used(self):
+        errors = []
+        text = "10 20 2\n30 40 2\n500 600 4\n700 800 4\n"
+        segments = edl.parse_edl(text, on_error=errors.append)
+        self.assertEqual([(s.kind, s.start) for s in segments], [("intro", 10.0), ("outro", 500.0)])
+        self.assertEqual(len(errors), 2)  # the two extra lines are reported
+
+    def test_first_means_first_in_the_file_not_the_earliest_time(self):
+        segments = edl.parse_edl("300 400 2\n10 20 2\n")
+        self.assertEqual([(s.kind, s.start) for s in segments], [("intro", 300.0)])
+
+    def test_a_bad_first_line_does_not_block_the_next_valid_one(self):
+        segments = edl.parse_edl("abc def 2\n10 20 2\n")
+        self.assertEqual([(s.kind, s.start) for s in segments], [("intro", 10.0)])
+
+    def test_intro_2_with_old_outro_3_keeps_the_intro_only(self):
+        segments = edl.parse_edl("10 20 2\n500 600 3\n")
+        self.assertEqual([s.kind for s in segments], ["intro"])
+
+    def test_intro_with_another_code_keeps_the_outro_only(self):
+        segments = edl.parse_edl("10 20 3\n500 600 4\n")
+        self.assertEqual([s.kind for s in segments], ["outro"])
+
+    def test_other_actions_are_not_reported_as_errors(self):
+        errors = []
+        edl.parse_edl("10 20 0\n30 40 3\n", on_error=errors.append)
+        self.assertEqual(errors, [])
+
+    def test_first_intro_end(self):
+        self.assertEqual(edl.first_intro_end(edl.parse_edl("12.5 95 2\n500 600 4\n")), 95.0)
+        self.assertIsNone(edl.first_intro_end(edl.parse_edl("500 600 4\n")))
+        self.assertIsNone(edl.first_intro_end([]))
+
 
 class EdlPathTests(unittest.TestCase):
     def test_sidecar_paths(self):

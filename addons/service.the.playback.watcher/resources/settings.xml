@@ -8,6 +8,27 @@
                     <default>true</default>
                     <control type="toggle" />
                 </setting>
+            </group>
+        </category>
+        <category id="when" label="30040">
+            <group id="1" label="30043">
+                <setting id="ask_mode" type="integer" label="30030" help="30031">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="30032">0</option>
+                            <option label="30033">1</option>
+                            <option label="30034">2</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="list" format="string">
+                        <heading>30030</heading>
+                    </control>
+                </setting>
                 <setting id="trigger_every" type="integer" label="30020" help="30021">
                     <level>0</level>
                     <default>3</default>
@@ -23,6 +44,8 @@
                         <popup>false</popup>
                     </control>
                 </setting>
+            </group>
+            <group id="2" label="30044">
                 <setting id="notify_seconds" type="integer" label="30022" help="30023">
                     <level>0</level>
                     <default>30</default>
@@ -38,6 +61,40 @@
                         <popup>false</popup>
                     </control>
                 </setting>
+                <setting id="fixed_minutes_long" type="integer" label="30035" help="30036">
+                    <level>0</level>
+                    <default>5</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>15</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="fixed_minutes_short" type="integer" label="30037" help="30038">
+                    <level>0</level>
+                    <default>5</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>5</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="enabled">true</dependency>
+                    </dependencies>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
+        <category id="prompt" label="30041">
+            <group id="1" label="30045">
                 <setting id="countdown_seconds" type="integer" label="30024" help="30025">
                     <level>0</level>
                     <default>30</default>
@@ -61,6 +118,8 @@
                     </dependencies>
                     <control type="toggle" />
                 </setting>
+            </group>
+            <group id="2" label="30046">
                 <setting id="snooze_minutes" type="integer" label="30028" help="30029">
                     <level>0</level>
                     <default>60</default>
@@ -74,6 +133,71 @@
                     </dependencies>
                     <control type="slider" format="integer">
                         <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
+        <category id="colours" label="30200">
+            <group id="1" label="30201">
+                <setting id="colour_border" type="string" label="30210" help="30211">
+                    <level>0</level>
+                    <default>FF4FC3F7</default>
+                    <control type="edit" format="string">
+                        <heading>30210</heading>
+                    </control>
+                </setting>
+                <setting id="pick_border" type="action" label="30216" help="30217">
+                    <level>0</level>
+                    <data>RunScript(service.the.playback.watcher,pick,colour_border)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="colour_button" type="string" label="30212" help="30213">
+                    <level>0</level>
+                    <default>FF2A2A2A</default>
+                    <control type="edit" format="string">
+                        <heading>30212</heading>
+                    </control>
+                </setting>
+                <setting id="pick_button" type="action" label="30218" help="30219">
+                    <level>0</level>
+                    <data>RunScript(service.the.playback.watcher,pick,colour_button)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="colour_focus" type="string" label="30214" help="30215">
+                    <level>0</level>
+                    <default>FF4FC3F7</default>
+                    <control type="edit" format="string">
+                        <heading>30214</heading>
+                    </control>
+                </setting>
+                <setting id="pick_focus" type="action" label="30220" help="30221">
+                    <level>0</level>
+                    <data>RunScript(service.the.playback.watcher,pick,colour_focus)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="pick_reset" type="action" label="30222" help="30223">
+                    <level>0</level>
+                    <data>RunScript(service.the.playback.watcher,reset)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
                     </control>
                 </setting>
             </group>
